@@ -97,7 +97,8 @@
 
   <!--============================= LOGOUT BUTTON (BOTTOM) ===========================-->
   <div class="mt-auto pt-6 border-t border-white/20">
-    <a href="{{ url_for('auth.logout') }}" class="flex items-center justify-center gap-2 px-4 py-3 font-bold text-white bg-yellow-600/80 hover:bg-yellow-400 rounded-xl transition-all duration-200 text-center group w-full">
+    <!-- [05/12/2026 13:53 WIB - Yusna AZ] Tambahkan role='admin' agar logout admin tidak menghapus sesi user -->
+    <a href="{{ url_for('auth.logout', role='admin') }}" class="flex items-center justify-center gap-2 px-4 py-3 font-bold text-white bg-yellow-600/80 hover:bg-yellow-400 rounded-xl transition-all duration-200 text-center group w-full">
       <i class="fas fa-sign-out-alt group-hover:scale-110 transition-transform"></i>
       <span class="nav-label">Logout</span>
     </a>

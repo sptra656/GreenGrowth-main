@@ -41,6 +41,8 @@ def get_user_profile(user_id):
 
 def edit_profile_by_id(user_id, nama_user, email_user, foto_user=None, gender=None, tanggal_lahir=None, pendidikan_tertinggi=None, softskill=None, hardskill=None, pengalaman=None, no_hp=None, alamat=None):
     from greengrowth_project.app import mysql
+    # [05/12/2026 12:58 WIB - Yusna AZ] Konversi string kosong ('') menjadi None (NULL) agar MySQL tidak error 1292 saat tanggal_lahir dikosongkan
+    tanggal_lahir = tanggal_lahir if tanggal_lahir else None
     cur = mysql.connection.cursor()
     cur.execute("""
         UPDATE users

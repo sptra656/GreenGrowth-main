@@ -4,11 +4,10 @@ admin_bp = Blueprint('admin', __name__, url_prefix='/admin')
 
 @admin_bp.route('/dashboard', methods=['GET', 'POST'])
 def dashboard():
-    if 'logged_in' not in session:
+    # [05/12/2026 13:21 WIB - Yusna AZ] Cek spesifik 'admin_id' agar sesi admin tidak tertimpa saat akun user ikut login di tab lain
+    if 'logged_in' not in session or 'admin_id' not in session:
         return redirect(url_for('auth.login'))
-    if session.get('role') != 'admin' or 'admin_id' not in session:
-        return redirect(url_for('auth.login'))
-    
+
     # Import mysql here to avoid circular import
     from greengrowth_project.app import mysql
     

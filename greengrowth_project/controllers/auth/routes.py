@@ -68,6 +68,22 @@ def register():
 
 @auth_bp.route('/logout')
 def logout():
-    session.clear()
+    # [05/12/2026 13:31 WIB - Yusna AZ] Pisahkan pembersihan sesi per role (pop) agar logout salah satu peran tidak mengeluarkan sesi lainnya
+    target = request.args.get('role')
+    if target == 'admin':
+        for key in ('admin_id', 'admin_role', 'program_id'):
+            session.pop(key, None)
+    elif target == 'user':
+        for key in ('user_id', 'user_name', 'user_role', 'profile_image'):
+            session.pop(key, None)
+    else:
+        session.clear()
+
+    if 'admin_id' not in session and 'user_id' not in session:
+        session.pop('logged_in', None)
+        session.pop('role', None)
+
     flash('Sampai jumpa lagi! 👋', 'info')
     return redirect(url_for('home'))
+
+

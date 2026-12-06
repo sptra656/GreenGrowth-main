@@ -11,7 +11,8 @@
       <!-- CENTER : MENU (DESKTOP ONLY) -->
       <div class="absolute left-1/2 -translate-x-1/2 hidden md:block">
         <ul class="flex gap-8 font-medium text-black">
-          {% if session.get('logged_in') %} {% if session.get('role') == 'admin' %}
+          <!-- [05/12/2026 13:39 WIB - Yusna AZ] Pastikan menu navbar tetap sesuai halaman aktif saat user dan admin login bersamaan -->
+          {% if session.get('logged_in') %} {% if session.get('role') == 'admin' and not request.path.startswith('/user') %}
           <li><a href="#" class="hover:text-[#C7FB01] transition">Program</a></li>
           <li><a href="#" class="hover:text-[#C7FB01] transition">Lowongan</a></li>
           <li><a href="#" class="hover:text-[#C7FB01] transition">Artikel</a></li>
@@ -59,8 +60,8 @@
             {% if session.get('user_id') %}
             <a href="{{ url_for('profile_user.view_profile', user_id=session.get('user_id')) }}" class="block px-4 py-2 text-sm hover:bg-[#C7FB01]/40"> Profil </a>
             {% endif %}
-
-            <a href="{{ url_for('auth.logout') }}" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50"> Logout </a>
+            <!-- [05/12/2026 13:41 WIB - Yusna AZ] Tambahkan role='user' agar logout user tidak menghapus sesi admin -->
+            <a href="{{ url_for('auth.logout', role='user') }}" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50"> Logout </a>
           </div>
         </div>
 
@@ -78,7 +79,8 @@
 <!-- MOBILE MENU -->
 <div id="mobileMenu" class="md:hidden hidden bg-[#0BDAAA] border-b border-[#15F275]">
   <ul class="flex flex-col gap-4 px-6 py-4 font-medium text-black">
-    {% if session.get('logged_in') %} {% if session.get('role') == 'admin' %}
+    <!-- [05/12/2026 13:39 WIB - Yusna AZ] Pastikan menu navbar mobile tetap sesuai halaman aktif saat user dan admin login bersamaan -->
+    {% if session.get('logged_in') %} {% if session.get('role') == 'admin' and not request.path.startswith('/user') %}
     <li><a href="#" class="hover:text-[#C7FB01]">Program</a></li>
     <li><a href="#" class="hover:text-[#C7FB01]">Lowongan</a></li>
     <li><a href="#" class="hover:text-[#C7FB01]">Artikel</a></li>

@@ -51,7 +51,7 @@ def view_profile(user_id):
         email_user = request.form.get('email_user', '').strip()
         foto_file = request.files.get('foto_user')
         gender = request.form.get('gender', '').strip()
-        tanggal_lahir = request.form.get('tanggal_lahir', '').strip()
+        tanggal_lahir = request.form.get('tanggal_lahir', '').strip() or None
         pendidikan_tertinggi = request.form.get('pendidikan_tertinggi', '').strip()
         softskill = request.form.get('softskill', '').strip()
         hardskill = request.form.get('hardskill', '').strip()
